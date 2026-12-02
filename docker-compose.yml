@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      UUID: "${UUID:?请先在 .env 里填 UUID}"
+      WS_PATH: "${WS_PATH:-/ws}"
+      PORT: "3000"
+      # 可选：固定 Argo 隧道（填了就必须同时填 ARGO_DOMAIN，并在 CF 后台把 Public Hostname 指向 http://127.0.0.1:3000）
+      ARGO_TOKEN: "${ARGO_TOKEN:-}"
+      ARGO_DOMAIN: "${ARGO_DOMAIN:-}"
+      # 可选：订阅令牌、优选入口（留空 = 不预置任何第三方域名）
+      SUB_TOKEN: "${SUB_TOKEN:-}"
+      CF_HOSTS: "${CF_HOSTS:-}"
+    restart: unless-stopped
